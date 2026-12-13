@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { CheckCircle2, Layers, Shield, X } from "lucide-react";
 import { ArchitectureDiagram } from "@/components/bento/ArchitectureDiagram";
+import { ProjectLinks } from "@/components/bento/ProjectLinks";
 import { usePortfolio } from "@/components/interactive/PortfolioContext";
 import { ViewModeToggle } from "@/components/interactive/ViewModeToggle";
 import { PORTFOLIO_PROJECTS } from "@/data/projects";
@@ -204,6 +205,15 @@ export function CaseStudyDrawer() {
                     )}
                   </div>
                 </div>
+
+                {project.links && project.links.length > 0 && (
+                  <div className="border-t border-[#E5E7EB] pt-5">
+                    <p className="text-xs font-medium text-[#4B5563]">See it live</p>
+                    <div className="mt-2.5">
+                      <ProjectLinks links={project.links} projectTitle={project.title} size="md" />
+                    </div>
+                  </div>
+                )}
               </div>
             </motion.aside>
           </div>

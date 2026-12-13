@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jaimin Valand · Portfolio
 
-## Getting Started
+Personal portfolio covering three areas of my work: data and business analytics, AI engineering and automation, and commercial web builds.
 
-First, run the development server:
+**Live site:** https://jaimin-valand.github.io/Portfolio/
+
+## What's on the site
+
+- **Project grid** filtered by area, with an Executive view (business outcomes) and an Architect view (system design).
+- **Case study drawer** for each project: the problem, the approach, the data flow and the reliability controls.
+- **Interactive sandboxes**: an AI gateway routing simulator, NHS prescribing cohort explorer and the commercial build workflows.
+- **Code on GitHub**: public repositories I've built, from analytics dashboards to a database engine, a Redis-style server and a C compiler.
+- **Quick jump** (`Ctrl + K` / `⌘ K`) to search projects, filters and repositories from the keyboard.
+
+## Tech stack
+
+Next.js (App Router, static export), React, strict TypeScript, Tailwind CSS, Framer Motion and lucide-react. Diagrams are hand-built inline SVG, so the site has no image dependencies.
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+This writes a static site to `out/`. In production the site is served from the `/Portfolio` base path for GitHub Pages.
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the static export and publishes it to GitHub Pages.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+src/
+  app/                    page, layout and global styles
+  components/
+    bento/                project cards, sandboxes, repository showcase
+    interactive/          command palette, view toggle, case study drawer
+    layout/               navbar, footer, container
+  data/projects.ts        all project, metric and repository content
+  types/portfolio.ts      shared TypeScript types
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+All content lives in `src/data/projects.ts`, so adding a project or repository is a data change, not a component change.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contact
+
+j.valand@outlook.com · [LinkedIn](https://www.linkedin.com/in/jaimin-valand) · [GitHub](https://github.com/jaimin-valand)

@@ -12,6 +12,7 @@ import {
   ArrowRight,
   Cpu,
   Filter,
+  FolderGit2,
   FolderKanban,
   Search,
   Terminal,
@@ -20,13 +21,14 @@ import {
 import { usePortfolio } from "@/components/interactive/PortfolioContext";
 import {
   GATEWAY_PRESETS,
+  OPEN_SOURCE_REPOS,
   PILLAR_OPTIONS,
   PORTFOLIO_PROJECTS,
 } from "@/data/projects";
 
 interface PaletteCommand {
   id: string;
-  group: "Projects" | "Filter Pillars" | "View & Sandboxes";
+  group: "Projects" | "Filter Pillars" | "View & Sandboxes" | "Code on GitHub";
   title: string;
   subtitle: string;
   keywords: string;
@@ -104,7 +106,25 @@ export function CmdKPalette() {
       },
     }));
 
-    return [...projectCommands, ...pillarCommands, modeCommand, ...gatewayCommands];
+    const repoCommands: PaletteCommand[] = OPEN_SOURCE_REPOS.map((repo) => ({
+      id: `repo-${repo.name}`,
+      group: "Code on GitHub",
+      title: repo.name,
+      subtitle: `${repo.language} · ${repo.category}`,
+      keywords: `github repo code ${repo.name} ${repo.language} ${repo.tags.join(" ")}`,
+      onSelect: () => {
+        closePalette();
+        window.open(repo.href, "_blank", "noopener,noreferrer");
+      },
+    }));
+
+    return [
+      ...projectCommands,
+      ...pillarCommands,
+      modeCommand,
+      ...gatewayCommands,
+      ...repoCommands,
+    ];
   }, [
     closePalette,
     openCaseStudy,
@@ -242,7 +262,9 @@ export function CmdKPalette() {
                     const GroupIcon =
                       cmd.group === "Projects"
                         ? FolderKanban
-                        : cmd.group === "Filter Pillars"
+                        : cmd.group === "Code on GitHub"
+                          ? FolderGit2
+                          : cmd.group === "Filter Pillars"
                           ? Filter
                           : cmd.id === "toggle-view-mode"
                             ? Cpu

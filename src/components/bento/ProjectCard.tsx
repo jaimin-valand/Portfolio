@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { ArchitectureDiagram } from "@/components/bento/ArchitectureDiagram";
+import { ProjectLinks } from "@/components/bento/ProjectLinks";
 import { usePortfolio } from "@/components/interactive/PortfolioContext";
 import type { PortfolioProject } from "@/types/portfolio";
 
@@ -96,6 +97,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </span>
           ))}
         </div>
+
+        {project.links && project.links.length > 0 && (
+          <div className="mt-4">
+            <ProjectLinks links={project.links} projectTitle={project.title} />
+          </div>
+        )}
       </div>
     </motion.article>
   );

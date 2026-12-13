@@ -29,6 +29,12 @@ export interface CaseStudyBreakdown {
   controlsAndReliability: readonly string[];
 }
 
+export interface ProjectLink {
+  kind: "code" | "live";
+  label: string;
+  href: string;
+}
+
 export interface PortfolioProject {
   id: string;
   slug: string;
@@ -45,6 +51,19 @@ export interface PortfolioProject {
   stackTags: readonly string[];
   architectureTags: readonly string[];
   caseStudy: CaseStudyBreakdown;
+  links?: readonly ProjectLink[];
+}
+
+export type RepoCategory = "Analytics" | "Systems" | "Search & AI";
+
+export interface OpenSourceRepo {
+  name: string;
+  href: string;
+  category: RepoCategory;
+  summary: string;
+  highlights: readonly string[];
+  language: string;
+  tags: readonly string[];
 }
 
 export type GatewayProviderId =

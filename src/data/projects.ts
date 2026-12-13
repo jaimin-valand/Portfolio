@@ -2,6 +2,7 @@ import type {
   GatewayProviderSpec,
   GatewayWorkloadPreset,
   HospitalityTableSlot,
+  OpenSourceRepo,
   PharmaCohortData,
   PharmaFocusArea,
   PillarFilterValue,
@@ -234,6 +235,10 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     ],
     stackTags: ["Next.js", "TypeScript", "Google Apps Script", "Google Sheets", "AI Voice/Chat"],
     architectureTags: ["Apps-Script-Webhook", "AI-Intake-Triage", "Zero-SaaS-Ledger"],
+    links: [
+      { kind: "live", label: "Live site", href: "https://anew-driving-tuition.github.io/anew-driving-tuition/" },
+      { kind: "code", label: "Source", href: "https://github.com/anew-driving-tuition/anew-driving-tuition" },
+    ],
     caseStudy: {
       challenge:
         "Instructors lose high-intent learners when calls go unanswered during 2-hour driving lessons, while off-the-shelf booking SaaS tools charge per-pupil fees and resist custom postcode rules.",
@@ -499,5 +504,80 @@ export const TUITION_WEBHOOK_EVENTS: readonly TuitionWebhookEvent[] = [
     sheetTarget: "Schedule_Master!D29",
     latencyMs: 340,
     status: "Confirmed",
+  },
+] as const;
+
+export const GITHUB_PROFILE_URL = "https://github.com/jaimin-valand";
+
+export const OPEN_SOURCE_REPOS: readonly OpenSourceRepo[] = [
+  {
+    name: "pharmacy-warehouse-dashboard",
+    href: "https://github.com/jaimin-valand/pharmacy-warehouse-dashboard",
+    category: "Analytics",
+    summary:
+      "Interactive pharmacy warehouse dashboard tracking reorder points, batch expiry risk, supplier on-time performance and storage capacity.",
+    highlights: ["Expiry risk by batch", "Supplier OTIF", "Power BI twin"],
+    language: "Python",
+    tags: ["Streamlit", "Plotly", "pandas"],
+  },
+  {
+    name: "supply-chain-control-tower",
+    href: "https://github.com/jaimin-valand/supply-chain-control-tower",
+    category: "Analytics",
+    summary:
+      "End-to-end supply chain analytics: Python ETL into a SQL star schema, a governed KPI layer and a Tableau dashboard across five UK distribution centres.",
+    highlights: ["OTIF & fill rate", "Reconciliation checks", "Dataset swap test"],
+    language: "Python",
+    tags: ["SQL", "ETL", "Tableau"],
+  },
+  {
+    name: "Global-Superstore-Sales-Dashboard",
+    href: "https://github.com/jaimin-valand/Global-Superstore-Sales-Dashboard",
+    category: "Analytics",
+    summary:
+      "Power BI sales analytics on the Global Superstore dataset covering profit, customers, products, markets and shipping performance.",
+    highlights: ["DAX measures", "Market comparison", "Monthly trends"],
+    language: "Power BI",
+    tags: ["DAX", "Power Query", "SQL"],
+  },
+  {
+    name: "forge-db-java",
+    href: "https://github.com/jaimin-valand/forge-db-java",
+    category: "Systems",
+    summary:
+      "ForgeDB: a small relational database engine written from scratch in Java 21, built to make database internals inspectable.",
+    highlights: ["SQL parser", "Storage engine", "Benchmarks"],
+    language: "Java",
+    tags: ["Java 21", "Databases", "CI"],
+  },
+  {
+    name: "mini-redis-java",
+    href: "https://github.com/jaimin-valand/mini-redis-java",
+    category: "Systems",
+    summary:
+      "A Redis-inspired in-memory data server with RESP2 networking, concurrent clients, TTL expiry, lists and append-only persistence.",
+    highlights: ["RESP2 protocol", "TTL expiry", "AOF recovery"],
+    language: "Java",
+    tags: ["Java 21", "Networking", "Docker"],
+  },
+  {
+    name: "mini-c-compiler",
+    href: "https://github.com/jaimin-valand/mini-c-compiler",
+    category: "Systems",
+    summary:
+      "A compact C compiler that turns a small C-like language into x86-64 assembly, with its own lexer, parser, AST and code generator.",
+    highlights: ["Recursive descent", "Symbol resolution", "x86-64 codegen"],
+    language: "C",
+    tags: ["Compilers", "x86-64", "Make"],
+  },
+  {
+    name: "vaultseek",
+    href: "https://github.com/jaimin-valand/jaimin-valand-vaultseek",
+    category: "Search & AI",
+    summary:
+      "VaultSeek: a local-first search platform that grows from crawling and information retrieval into a distributed private search engine.",
+    highlights: ["Crawler", "Ranking", "Distributed index"],
+    language: "Python",
+    tags: ["Search", "IR", "Docker"],
   },
 ] as const;

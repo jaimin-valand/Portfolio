@@ -1,4 +1,6 @@
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { GITHUB_PROFILE_URL } from "@/data/projects";
 
 export function Footer() {
   return (
@@ -14,6 +16,15 @@ export function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-xs text-[#4B5563]">
+          <a
+            href={GITHUB_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 font-mono text-[11px] text-[#111827] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            GitHub
+            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+          </a>
           <span className="inline-flex items-center gap-2 rounded-full border border-[#E5E7EB] bg-white px-3 py-1 font-mono text-[11px] text-[#111827]">
             <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
             UK · Available for Select Builds &amp; Advisory

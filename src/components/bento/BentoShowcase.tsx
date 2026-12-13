@@ -7,6 +7,7 @@ import { GatewaySimulator } from "@/components/bento/GatewaySimulator";
 import { PharmaAnalyticsCard } from "@/components/bento/PharmaAnalyticsCard";
 import { PillarFilter } from "@/components/bento/PillarFilter";
 import { ProjectCard } from "@/components/bento/ProjectCard";
+import { RepoShowcase } from "@/components/bento/RepoShowcase";
 import { usePortfolio } from "@/components/interactive/PortfolioContext";
 import { ViewModeToggle } from "@/components/interactive/ViewModeToggle";
 import { PORTFOLIO_PROJECTS } from "@/data/projects";
@@ -71,6 +72,9 @@ export function BentoShowcase() {
             <CommercialBuildsCard />
           </div>
         </section>
+
+        {/* Public Repositories */}
+        <RepoShowcase />
 
         {/* Warm Cream Conversion Card */}
         <ConversionCard />
