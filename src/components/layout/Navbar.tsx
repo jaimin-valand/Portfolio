@@ -36,6 +36,12 @@ export function Navbar() {
               Interactive Sandboxes
             </a>
             <a
+              href="#experience"
+              className="rounded text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            >
+              Experience
+            </a>
+            <a
               href="#repositories"
               className="rounded text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >

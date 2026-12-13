@@ -3,6 +3,7 @@
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import { CommercialBuildsCard } from "@/components/bento/CommercialBuildsCard";
 import { ConversionCard } from "@/components/bento/ConversionCard";
+import { ExperienceSection } from "@/components/bento/ExperienceSection";
 import { GatewaySimulator } from "@/components/bento/GatewaySimulator";
 import { PharmaAnalyticsCard } from "@/components/bento/PharmaAnalyticsCard";
 import { PillarFilter } from "@/components/bento/PillarFilter";
@@ -72,6 +73,9 @@ export function BentoShowcase() {
             <CommercialBuildsCard />
           </div>
         </section>
+
+        {/* Experience & Education */}
+        <ExperienceSection />
 
         {/* Public Repositories */}
         <RepoShowcase />
