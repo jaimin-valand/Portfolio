@@ -507,6 +507,9 @@ export const TUITION_WEBHOOK_EVENTS: readonly TuitionWebhookEvent[] = [
   },
 ] as const;
 
+export const SITE_URL = "https://jaimin-valand.github.io/Portfolio/";
+export const CONTACT_EMAIL = "j.valand@outlook.com";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/jaimin-valand";
 export const GITHUB_PROFILE_URL = "https://github.com/jaimin-valand";
 
 export const OPEN_SOURCE_REPOS: readonly OpenSourceRepo[] = [
