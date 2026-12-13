@@ -2,7 +2,9 @@ import type {
   GatewayProviderSpec,
   GatewayWorkloadPreset,
   HospitalityTableSlot,
+  ExperienceRole,
   OpenSourceRepo,
+  Qualification,
   PharmaCohortData,
   PharmaFocusArea,
   PillarFilterValue,
@@ -582,5 +584,77 @@ export const OPEN_SOURCE_REPOS: readonly OpenSourceRepo[] = [
     highlights: ["Crawler", "Ranking", "Distributed index"],
     language: "Python",
     tags: ["Search", "IR", "Docker"],
+  },
+] as const;
+
+export const EXPERIENCE: readonly ExperienceRole[] = [
+  {
+    organisation: "Trion Pharma Ltd",
+    role: "Data Analyst",
+    sector: "Pharmaceutical",
+    current: true,
+    summary:
+      "SQL and Power BI analytics for a UK pharmaceutical business, with a focus on clean, governed reporting data.",
+    focus: ["Power BI & DAX", "SQL reporting", "Data governance"],
+    relatedRepo: {
+      name: "pharmacy-warehouse-dashboard",
+      href: "https://github.com/jaimin-valand/pharmacy-warehouse-dashboard",
+    },
+  },
+  {
+    organisation: "Aquaforce Trading Ltd",
+    role: "Data Analyst",
+    sector: "Supply chain",
+    summary:
+      "Supply chain analytics across delivery, inventory and supplier data, from ETL through to dashboards.",
+    focus: ["ETL pipelines", "KPI design", "Tableau"],
+    relatedRepo: {
+      name: "supply-chain-control-tower",
+      href: "https://github.com/jaimin-valand/supply-chain-control-tower",
+    },
+  },
+  {
+    organisation: "BISAG-N, Government of India",
+    role: "Intern",
+    sector: "Public sector",
+    summary:
+      "Geospatial and location data work supporting city planning projects.",
+    focus: ["Geospatial data", "Location analytics", "Public sector"],
+  },
+] as const;
+
+export const QUALIFICATIONS: readonly Qualification[] = [
+  {
+    title: "MBA with Professional Practice",
+    institution: "The University of Law",
+    status: "In progress",
+  },
+  {
+    title: "MSc Computer Science",
+    institution: "Ravensbourne University London",
+    status: "Completed",
+  },
+  {
+    title: "Bachelor of Computer Engineering",
+    institution: "Gujarat Technological University",
+    status: "Completed",
+  },
+] as const;
+
+export const CERTIFICATIONS: readonly Qualification[] = [
+  {
+    title: "Microsoft Azure Fundamentals (AZ-900)",
+    institution: "Microsoft",
+    status: "In progress",
+  },
+  {
+    title: "ISTQB Foundation Level",
+    institution: "ISTQB",
+    status: "In progress",
+  },
+  {
+    title: "AWS Educate: Introduction to Cloud 101",
+    institution: "Amazon Web Services",
+    status: "Completed",
   },
 ] as const;

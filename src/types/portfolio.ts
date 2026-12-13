@@ -130,3 +130,19 @@ export interface TuitionWebhookEvent {
   latencyMs: number;
   status: "Synced" | "Confirmed";
 }
+
+export interface ExperienceRole {
+  organisation: string;
+  role: string;
+  sector: string;
+  current?: boolean;
+  summary: string;
+  focus: readonly string[];
+  relatedRepo?: { name: string; href: string };
+}
+
+export interface Qualification {
+  title: string;
+  institution: string;
+  status: "Completed" | "In progress";
+}
