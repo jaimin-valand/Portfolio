@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Command, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Command, Copy, Mail } from "lucide-react";
 import { usePortfolio } from "@/components/interactive/PortfolioContext";
-
-const CONTACT_EMAIL = "hello@jaiminvaland.co.uk";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "@/data/projects";
 
 export function ConversionCard() {
   const { openPalette } = usePortfolio();
@@ -66,9 +65,21 @@ export function ConversionCard() {
             )}
           </button>
 
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile (opens in a new tab)"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm font-medium text-[#111827] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            <span>LinkedIn</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+
           <button
             type="button"
             onClick={openPalette}
+            aria-label="Open quick jump"
             className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 font-mono text-xs font-medium text-[#4B5563] transition-colors hover:text-[#111827] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             <Command className="h-3.5 w-3.5" aria-hidden="true" />
